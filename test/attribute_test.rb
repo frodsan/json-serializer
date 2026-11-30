@@ -30,7 +30,7 @@ class UserSerializer < JsonSerializer
 end
 
 class AttributeTest < Minitest::Test
-  test "converts defined attributes into json" do
+  def test_converts_defined_attributes_into_json
     post = Post.new(id: 1, title: "tsunami")
 
     result = {
@@ -42,7 +42,7 @@ class AttributeTest < Minitest::Test
     assert_equal result, PostSerializer.new(post).to_json
   end
 
-  test "serializes array" do
+  def test_serializes_array
     users = [
       User.new(id: 1, name: "sonny", lastname: "moore"),
       User.new(id: 2, name: "anton", lastname: "zaslavski")
@@ -56,7 +56,7 @@ class AttributeTest < Minitest::Test
     assert_equal result, UserSerializer.new(users).to_json
   end
 
-  test "inheritance" do
+  def test_inheritance
     parent = ParentSerializer.attributes
     child = ChildSerializer.attributes
 

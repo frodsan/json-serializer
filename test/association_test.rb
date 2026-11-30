@@ -23,7 +23,7 @@ end
 
 # rubocop:disable ClassLength
 class AssociationTest < Minitest::Test
-  test "serializes object with association" do
+  def test_serializes_object_with_association
     user = User.new(id: 1, name: "sonny")
     user.organization = Organization.new(id: 1, name: "enterprise")
 
@@ -39,7 +39,7 @@ class AssociationTest < Minitest::Test
     assert_equal result, UserWithOrganizationSerializer.new(user).to_json
   end
 
-  test "serializes object with a nil association" do
+  def test_serializes_object_with_a_nil_association
     user = User.new(id: 1, name: "sonny")
     user.organization = nil
 
@@ -52,7 +52,7 @@ class AssociationTest < Minitest::Test
     assert_equal result, UserWithOrganizationSerializer.new(user).to_json
   end
 
-  test "serializes array with association" do
+  def test_serializes_array_with_association
     users = [
       User.new(
         id: 1,
@@ -94,7 +94,7 @@ class AssociationTest < Minitest::Test
     attribute :organizations, :OrganizationSerializer
   end
 
-  test "serializes object with collection" do
+  def test_serializes_object_with_collection
     user = User.new(id: 1, name: "sonny")
     user.organizations = [
       Organization.new(id: 1, name: "enterprise"),
@@ -119,7 +119,7 @@ class AssociationTest < Minitest::Test
     assert_equal result, UserWithOrganizationsSerializer.new(user).to_json
   end
 
-  test "serializes array with nested collections" do
+  def test_serializes_array_with_nested_collections
     users = [
       User.new(
         id: 1,
@@ -168,7 +168,7 @@ class AssociationTest < Minitest::Test
     assert_equal result, UserWithOrganizationsSerializer.new(users).to_json
   end
 
-  test "implements association method and returns different result" do
+  def test_implements_association_method_and_returns_different_result
     user = User.new
 
     result = { organizations: [{ id: 1, name: "enterprise" }] }.to_json

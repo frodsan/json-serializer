@@ -7,17 +7,17 @@ class PersonSerializer < JsonSerializer
 end
 
 class RootTest < Minitest::Test
-  setup do
+  def setup
     @person = Person.new(name: "sonny")
   end
 
-  test "serialized object includes root" do
+  def test_serialized_object_includes_root
     result = { person: @person.to_h }.to_json
 
     assert_equal result, PersonSerializer.new(@person).to_json(root: :person)
   end
 
-  test "serialized array includes root" do
+  def test_serialized_array_includes_root
     result = { people: [@person.to_h] }.to_json
 
     assert_equal result, PersonSerializer.new([@person]).to_json(root: :people)

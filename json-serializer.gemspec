@@ -19,7 +19,6 @@ Gem::Specification.new do |s|
   s.files = Dir["LICENSE", "README.md", "lib/**/*.rb"]
 
   s.add_development_dependency "minitest"
-  s.add_development_dependency "minitest-sugar"
   s.add_development_dependency "ostruct"
   s.add_development_dependency "rake"
 end
