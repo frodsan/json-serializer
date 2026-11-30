@@ -1,7 +1,7 @@
 json-serializer [![CI](https://github.com/frodsan/json-serializer/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/json-serializer/actions/workflows/ci.yml)
 ===============
 
-Customizes JSON output through serializer objects.
+A Ruby JSON serializer built in under 50 LOC.
 
 Installation
 ------------

@@ -3,7 +3,7 @@
 Gem::Specification.new do |s|
   s.name        = "json-serializer"
   s.version     = "1.0.0"
-  s.summary     = "Customize JSON output through serializer objects"
+  s.summary     = "A Ruby JSON serializer built in under 50 LOC"
   s.description = s.summary
   s.author      = "Francesco Rodríguez"
   s.email       = "frodsan@me.com"

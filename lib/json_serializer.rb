@@ -43,11 +43,7 @@ class JsonSerializer
   def decorate
     return nil unless object
 
-    if object.respond_to?(:to_a)
-      to_arry
-    else
-      to_hash
-    end
+    object.respond_to?(:to_a) ? to_arry : to_hash
   end
 
   protected
