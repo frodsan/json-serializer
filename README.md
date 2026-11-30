@@ -38,7 +38,6 @@ PostSerializer.new([post]).to_json(root: :posts)
 
 - `attribute` stores each name, and its optional serializer, in a hash on the class. The `inherited` hook copies that hash into every subclass, so a subclass adds attributes without changing its parent.
 - For each attribute, a method with the same name on the serializer wins over the one on the object. Inside it, `object` is the object being serialized.
-- A serializer given as a symbol is looked up with `const_get` when the JSON is built, so `PostSerializer` can point to `CommentSerializer` before it is defined.
 - Anything that responds to `to_a` is serialized as a list. `nil` stays `null`.
 - Override `to_hash` and call `super` to add or remove keys.
 
