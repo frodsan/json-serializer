@@ -39,7 +39,7 @@ PostSerializer.new([post]).to_json(root: :posts)
 - **Nested serializers**: `attribute :author, :UserSerializer` serializes the value with another serializer.
 - **Arrays and enumerables**: anything that responds to `to_a` is serialized as a list.
 - **Custom attributes**: a method on the serializer with the attribute name wins over the one on the object. Inside it, `object` is the object being serialized.
-- **Inheritance**: a subclass gets its parent attributes and can add its own without changing the parent.
+- **Inheritance**: a subclass gets its parent's attributes and can add its own without changing the parent.
 - **Root key**: `to_json(root: :posts)` wraps the output in a `posts` key.
 
 ## Why
