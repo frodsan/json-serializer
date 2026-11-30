@@ -1,18 +1,25 @@
+# frozen_string_literal: true
+
 Gem::Specification.new do |s|
   s.name        = "json-serializer"
   s.version     = "1.0.0"
-  s.summary     = "Customize JSON ouput through serializer objects"
+  s.summary     = "Customize JSON output through serializer objects"
   s.description = s.summary
   s.author      = "Francesco Rodríguez"
-  s.email       = "hello@frodsan.com"
+  s.email       = "frodsan@me.com"
   s.homepage    = "https://github.com/frodsan/json-serializer"
   s.license     = "MIT"
 
-  s.files      = Dir["LICENSE", "README.md", "lib/**/*.rb"]
-  s.test_files = Dir["test/**/*.rb"]
+  s.metadata = {
+    "source_code_uri" => "https://github.com/frodsan/json-serializer",
+    "bug_tracker_uri" => "https://github.com/frodsan/json-serializer/issues",
+    "rubygems_mfa_required" => "true"
+  }
 
-  s.add_development_dependency "minitest", "~> 5.8"
-  s.add_development_dependency "minitest-sugar", "~> 2.1"
-  s.add_development_dependency "rake", "~> 11.0"
-  s.add_development_dependency "rubocop", "~> 0.39"
+  s.files = Dir["LICENSE", "README.md", "lib/**/*.rb"]
+
+  s.add_development_dependency "minitest"
+  s.add_development_dependency "minitest-sugar"
+  s.add_development_dependency "ostruct"
+  s.add_development_dependency "rake"
 end

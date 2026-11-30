@@ -1,4 +1,4 @@
-json-serializer [![Build Status](https://travis-ci.org/frodsan/json-serializer.svg)](https://travis-ci.org/frodsan/json-serializer)
+json-serializer [![CI](https://github.com/frodsan/json-serializer/actions/workflows/ci.yml/badge.svg)](https://github.com/frodsan/json-serializer/actions/workflows/ci.yml)
 ===============
 
 Customizes JSON output through serializer objects.
@@ -223,7 +223,7 @@ $ bundle install
 To run the test suite, do:
 
 ```
-$ rake test
+$ bundle exec rake test
 ```
 
 For bug reports and pull requests use [GitHub][issues].
@@ -234,5 +234,5 @@ License
 This gem is released under the [MIT License][mit].
 
 [active_model_serializers]: https://github.com/rails-api/active_model_serializers
-[mit]: http://www.opensource.org/licenses/MIT
+[mit]: https://opensource.org/licenses/MIT
 [issues]: https://github.com/frodsan/json-serializer/issues
