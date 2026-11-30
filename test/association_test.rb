@@ -22,6 +22,18 @@ class UserWithCustomOrganizationSerializer < JsonSerializer
 end
 
 # rubocop:disable ClassLength
+class OrganizationNameSerializer < JsonSerializer
+  attribute :name
+end
+
+class UserWithOrganizationNameSerializer < UserWithOrganizationSerializer
+  attribute :organization, :OrganizationNameSerializer
+end
+
+class UserWithOrganizationClassSerializer < JsonSerializer
+  attribute :organization, OrganizationSerializer
+end
+
 class AssociationTest < Minitest::Test
   def test_serializes_object_with_association
     user = User.new(id: 1, name: "sonny")
@@ -174,5 +186,25 @@ class AssociationTest < Minitest::Test
     result = { organizations: [{ id: 1, name: "enterprise" }] }.to_json
 
     assert_equal result, UserWithCustomOrganizationSerializer.new(user).to_json
+  end
+  
+  def test_subclass_overrides_association_serializer
+    user = User.new(id: 1, name: "sonny", organization: Organization.new(id: 1, name: "enterprise"))
+  
+    result = { id: 1, name: "sonny", organization: { name: "enterprise" } }.to_json
+  
+    assert_equal result, UserWithOrganizationNameSerializer.new(user).to_json
+  end
+  
+  def test_accepts_serializer_class
+    user = User.new(organization: Organization.new(id: 1, name: "enterprise"))
+  
+    result = { organization: { id: 1, name: "enterprise" } }.to_json
+  
+    assert_equal result, UserWithOrganizationClassSerializer.new(user).to_json
+  end
+  
+  def test_serializes_nil_inside_array
+    assert_equal [nil].to_json, OrganizationSerializer.new([nil]).to_json
   end
 end

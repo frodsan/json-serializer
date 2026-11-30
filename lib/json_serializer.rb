@@ -3,24 +3,12 @@
 require "json"
 
 class JsonSerializer
-  module Utils
-    def self.const(context, name)
-      case name
-      when Symbol, String
-        context.const_get(name)
-      else name
-      end
-    end
-  end
-
   def self.inherited(subclass)
-    attributes.each do |name, serializer|
-      subclass.attribute(name, serializer)
-    end
+    subclass.attributes.merge!(attributes)
   end
 
   def self.attribute(name, serializer = nil)
-    attributes[name] ||= serializer
+    attributes[name] = serializer
   end
 
   def self.attributes
@@ -33,31 +21,41 @@ class JsonSerializer
     @object = object
   end
 
-  def to_json(root: nil)
+  def to_json(*args, root: nil)
     result = decorate
     result = { root => result } if root
 
-    result.to_json
+    result.to_json(*args)
   end
 
   def decorate
     return nil unless object
 
-    object.respond_to?(:to_a) ? to_arry : to_hash
+    object.respond_to?(:to_ary) ? to_array : to_hash
   end
 
   protected
 
-  def to_arry
-    object.to_a.map { |o| self.class.new(o).to_hash }
+  def to_array
+    object.to_ary.map { |o| self.class.new(o).decorate }
   end
 
   def to_hash
     self.class.attributes.each_with_object({}) do |(name, serializer), hash|
-      res = self.class.method_defined?(name) ? send(name) : object.send(name)
-      res = Utils.const(self.class, serializer).new(res).decorate if serializer
+      res = serializer_method?(name) ? send(name) : object.public_send(name)
+      res = serializer_class(serializer).new(res).decorate if serializer
 
       hash[name] = res
     end
+  end
+
+  private
+
+  def serializer_method?(name)
+    self.class.method_defined?(name) && !JsonSerializer.method_defined?(name)
+  end
+
+  def serializer_class(serializer)
+    serializer.is_a?(Class) ? serializer : self.class.const_get(serializer)
   end
 end
