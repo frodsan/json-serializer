@@ -34,11 +34,13 @@ PostSerializer.new([post]).to_json(root: :posts)
 # => {"posts":[{"id":1,"title":"HELLO","author":{"id":1,"name":"Jane"},"comments":[{"body":"Nice post"}]}]}
 ```
 
-## How it works
+## What it does
 
-- `attribute` stores each name, and its optional serializer, in a hash on the class. The `inherited` hook copies that hash into every subclass, so a subclass adds attributes without changing its parent.
-- For each attribute, a method with the same name on the serializer wins over the one on the object. Inside it, `object` is the object being serialized.
-- Anything that responds to `to_a` is serialized as a list. `nil` stays `null`.
+- **Nested serializers**: `attribute :author, :UserSerializer` serializes the value with another serializer.
+- **Arrays and enumerables**: anything that responds to `to_a` is serialized as a list.
+- **Custom attributes**: a method on the serializer with the attribute name wins over the one on the object. Inside it, `object` is the object being serialized.
+- **Inheritance**: a subclass gets its parent attributes and can add its own without changing the parent.
+- **Root key**: `to_json(root: :posts)` wraps the output in a `posts` key.
 
 ## Why
 
